@@ -1,39 +1,20 @@
 package com.personalizeja.produto.mapper;
 
+import org.springframework.stereotype.Component;
+
 import com.personalizeja.produto.dto.ProdutoRequest;
-import com.personalizeja.produto.dto.ProdutoResponse; // Ajuste para o nome real do seu DTO de resposta
+import com.personalizeja.produto.dto.ProdutoResponse;
 import com.personalizeja.produto.entity.Produto;
 
+@Component
 public class ProdutoMapper {
 
-    private ProdutoMapper() {
+    public Produto paraEntidade(ProdutoRequest r) {
+        return new Produto(r.getNome(), r.getDescricao(), r.getPreco(), r.getCodigoBarras());
     }
 
-    public static Produto toEntity(ProdutoRequest dto) {
-        if (dto == null) {
-            return null;
-        }
-        return new Produto(
-                dto.getNome(),
-                dto.getDescricao(),
-                dto.getPreco(),
-                dto.getCodigoBarras()
-        );
-    }
-
-    public static ProdutoResponse toResponseDTO(Produto produto) {
-        if (produto == null) {
-            return null;
-        }
-
-        return new ProdutoResponse(
-                produto.getId(),
-                produto.getNome(),
-                produto.getDescricao(),
-                produto.getPreco(),
-                produto.getCodigoBarras(),
-                produto.getDataFabricacao(),
-                produto.isAtivo()
-        );
+    public ProdutoResponse paraResponse(Produto p) {
+        return new ProdutoResponse(p.getId(), p.getNome(), p.getDescricao(), p.getPreco(),
+                p.getCodigoBarras(), p.getDataFabricacao(), p.isAtivo());
     }
 }
