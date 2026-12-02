@@ -14,8 +14,4 @@ public record ProdutoResponse(
         LocalDateTime dataFabricacao,
         boolean ativo) {
 
-    public static ProdutoResponse de(Produto p) {
-        return new ProdutoResponse(p.getId(), p.getNome(), p.getDescricao(), p.getPreco(),
-                p.getCodigoBarras(), p.getDataFabricacao(), p.isAtivo());
-    }
 }
